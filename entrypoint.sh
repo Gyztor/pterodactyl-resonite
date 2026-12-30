@@ -107,12 +107,12 @@ if [ "${ENABLE_MODS}" = "true" ] || [ "${ENABLE_MODS}" = "1" ]; then
 		curl -SslL https://codeberg.org/Raidriar/StresslessHeadless/releases/download/latest/StresslessHeadless.dll -o ${HEADLESS_DIRECTORY}/rml_mods/StresslessHeadless.dll
 	fi
 	if [ "$MOD_JUSTLETITGO" = "1" ]; then
-		echo "Installing StresslessHeadless by Raidriar"
+		echo "Installing JustLetItGo by Baplar"
 		curl -SslL https://forge.moldy.gift/Baplar/Resonite.JustLetItGo/releases/latest/JustLetItGo.dll -o ${HEADLESS_DIRECTORY}/rml_mods/JustLetItGo.dll
 	fi
 	if [ "$MOD_SQUEEZEEMIN" = "1" ]; then
-		echo "Installing StresslessHeadless by Raidriar"
-		curl -SslL https://github.com/noblereign/ResoniteSqueezeEmIn/releases/latest/SqueezeEmIn-Headless.dll -o ${HEADLESS_DIRECTORY}/rml_mods/SqueezeEmIn.dll
+		echo "Installing SqueezeEmIn by NobleReign"
+		curl -SslL https://github.com/noblereign/ResoniteSqueezeEmIn/releases/download/latest/SqueezeEmIn-Headless.dll -o ${HEADLESS_DIRECTORY}/rml_mods/SqueezeEmIn.dll
 	fi
 
 fi
