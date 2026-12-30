@@ -84,8 +84,12 @@ if [ "${ENABLE_MODS}" = "true" ] || [ "${ENABLE_MODS}" = "1" ]; then
 	rm ${HEADLESS_DIRECTORY}/rml_libs/0Harmony-Net9.dll
 
 	curl -SslL https://github.com/resonite-modding-group/ResoniteModLoader/releases/latest/download/0Harmony.dll -o ${HEADLESS_DIRECTORY}/rml_libs/0Harmony.dll
-	curl -SslL https://github.com/resonite-modding-group/ResoniteModLoader/releases/latest/download/ResoniteModLoader.dll -o ${HEADLESS_DIRECTORY}/Libraries/ResoniteModLoader.dll
-
+	if [ "${MODLOADER_SETTINGS}" = "1" ]; then
+		curl -SslL https://github.com/art0007i/ResoniteModLoader/releases/latest/download/ResoniteModLoader.dll -o ${HEADLESS_DIRECTORY}/Libraries/ResoniteModLoader.dll
+	fi
+	if [ "${MODLOADER_SETTINGS}" = "0" ]; then
+		curl -SslL https://github.com/resonite-modding-group/ResoniteModLoader/releases/latest/download/ResoniteModLoader.dll -o ${HEADLESS_DIRECTORY}/Libraries/ResoniteModLoader.dll
+	fi
 	# Install mods
 	if [ "${MOD_PROMETHEUS}" = "1" ]; then
 		echo "Installing HeadlessPrometheusExporter by J4"
