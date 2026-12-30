@@ -4,13 +4,13 @@
         "version": "PTDL_v2",
         "update_url": null
     },
-    "exported_at": "2025-07-04T09:27:54+12:00",
+    "exported_at": "2026-12-30T01:35:59-05:00",
     "name": "Resonite Headless",
     "author": "bredo@voxelbone.cloud",
     "description": "Resonite Headless Egg, published by Voxel Bone Cloud",
     "features": null,
     "docker_images": {
-        "ghcr.io\/voxelbonecloud\/pterodactyl-resonite:main": "ghcr.io\/voxelbonecloud\/pterodactyl-resonite:main"
+        "ghcr.io\/gyztor\/pterodactyl-resonite:main": "ghcr.io\/gyztor\/pterodactyl-resonite:main"
     },
     "file_denylist": [],
     "startup": "dotnet Headless\/Resonite.dll -HeadlessConfig Config\/{{CONFIG_FILENAME}} -Logs Logs\/ $(if [ \"${ENABLE_MODS}\" = \"1\" ]; then echo \"-LoadAssembly Libraries\/ResoniteModLoader.dll\"; fi)",
@@ -45,7 +45,7 @@
             "default_value": "",
             "user_viewable": false,
             "user_editable": false,
-            "rules": "required|string|max:128",
+            "rules": "required|string|max:256",
             "field_type": "text"
         },
         {
@@ -126,6 +126,56 @@
             "user_viewable": true,
             "user_editable": true,
             "rules": "boolean|max:20",
+            "field_type": "text"
+        },
+        {
+            "name": "Resonite Account Username",
+            "description": "",
+            "env_variable": "RESONITE_HEADLESS_USERNAME",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "string|max:64",
+            "field_type": "text"
+        },
+        {
+            "name": "Resonite Account Password",
+            "description": "",
+            "env_variable": "RESONITE_HEADLESS_PASSWORD",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "string|max:128",
+            "field_type": "text"
+        },
+        {
+            "name": "SqueezeMeIn Mod",
+            "description": "Allows specific user ids to join even when session is full.",
+            "env_variable": "MOD_SQUEEZEEMIN",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "boolean",
+            "field_type": "text"
+        },
+        {
+            "name": "Just Let it Go",
+            "description": "A mod to help make the asset queue clear when it gets stuck",
+            "env_variable": "MOD_JUSTLETITGO",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "boolean|required",
+            "field_type": "text"
+        },
+        {
+            "name": "Mod Loader Without Settings",
+            "description": "a test to use the RML without settings",
+            "env_variable": "MODLOADER_SETTINGS",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|boolean",
             "field_type": "text"
         }
     ]
